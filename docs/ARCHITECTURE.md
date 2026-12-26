@@ -139,8 +139,8 @@ The 3D visualiser is a **genuine real-time 3D experience** — never fake image 
 flowchart LR
     Blender["Blender / Real Model Specs"] --> Opt["Optimise GLB + PBR Maps (D6)"]
     Opt --> Upload["Admin Upload & Validation (Dhakshatha)"]
-    Upload --> Bucket["Supabase Storage: models-3d & material-textures"]
-    Upload --> Meta["PostgreSQL: assets_3d + asset_3d_slots"]
+    Upload --> Bucket["Supabase Storage: sofa-3d-models & material-textures"]
+    Upload --> Meta["PostgreSQL: visualizer_models"]
     Meta --> ManifestAPI["GET /api/v1/visualiser/models/:slug"]
     ManifestAPI --> R3F["Elango: Three.js / R3F Dynamic Viewer"]
     Bucket --> R3F
@@ -150,7 +150,7 @@ flowchart LR
 
 ### Ownership Split
 
-- **Dhakshatha (Backend & Asset Ops):** Asset prep guidelines & Blender export coordination, GLB/PBR upload validation, Storage bucket & CORS/cache configuration, `assets_3d` / `asset_3d_slots` database schema, versioning, and manifest API.
+- **Dhakshatha (Backend & Asset Ops):** Asset prep guidelines & Blender export coordination, GLB/PBR upload validation, Storage bucket & CORS/cache configuration, `visualizer_models` database schema, versioning, and manifest API.
 - **Elango (Frontend 3D):** Dynamic lazy-loaded canvas mount, Three.js / React Three Fiber scene setup, lighting/environment rig, damped orbit & bounded zoom controls, mesh-slot PBR texture/colour swapping, reset action, loading progress indicator, GPU resource disposal on switch/unmount, mobile DPR capping/performance tuning, shareable query-param state (`D7`), approximate-colour notice, and WebGL-unavailable / context-loss fallback to authentic 2D sofa photos.
 
 ### Asset & Rollout Standards
@@ -171,11 +171,11 @@ flowchart LR
 
 | Bucket (Planned) | Visibility | Contents | Upload Rule |
 | :--- | :--- | :--- | :--- |
-| `sofa-media` | Public read (published) / Admin write | Ready-made & custom sofa model photos | MIME + extension + size check; versioned paths |
+| `product-images` | Public read (published) / Admin write | Ready-made & custom sofa model photos | MIME + extension + size check; versioned paths |
 | `material-textures` | Public read (published) / Admin write | Swatch photos, close-up macros & PBR maps | Power-of-two guidance for PBR maps |
-| `customer-creations` | Public read (published) / Admin write | Owner-supplied "Our Creations" project photos | Safe raster formats only |
-| `models-3d` | Public read (published) / Admin write | Optimised `.glb`/`.gltf` model files | Versioned immutable paths; CORS configured |
-| `staging-uploads` *(optional)* | Private (Admin only) | Draft/unreviewed uploads before publishing | Promoted on publish or signed URL preview |
+| `customer-projects` | Public read (published) / Admin write | Owner-supplied "Our Creations" project photos | Safe raster formats only |
+| `sofa-3d-models` | Public read (published) / Admin write | Optimised `.glb`/`.gltf` model files | Versioned immutable paths; CORS configured |
+| `brand-assets` | Public read (approved) / Admin write | Logos, OpenGraph covers & approved editorial imagery | Safe raster formats only |
 
 Detailed paths, caching, and Storage RLS rules are specified in [API_AND_DATABASE_CONTRACTS.md](./API_AND_DATABASE_CONTRACTS.md#6-supabase-storage-architecture).
 
@@ -206,59 +206,35 @@ Detailed paths, caching, and Storage RLS rules are specified in [API_AND_DATABAS
 
 ---
 
-## 8. Proposed Repository Directory Structure
+## 8. Repository Directory Structure (Updated Root Split)
 
-> **PROPOSED ONLY — NOT YET CREATED.** Agreed structure to scaffold in Phase 2/3.
+> **Backend & database foundations are created offline** (Supabase NOT connected). `frontend/` is reserved strictly for **Elango** and has not been created or modified yet.
 
 ```text
 srikumaranfurnandsofas/
-├── README.md                          # Master hub & approval gate
-├── docs/                              # Complete project documentation suite
-│   ├── ARCHITECTURE.md
-│   ├── TEAM_RESPONSIBILITIES.md
-│   ├── API_AND_DATABASE_CONTRACTS.md
-│   ├── ROADMAP.md
-│   ├── GIT_COLLABORATION.md
-│   ├── TESTING_AND_SECURITY.md
-│   └── adr/                           # Future Architecture Decision Records
-│
-├── .env.example                       # Safe template only (created in Phase 2)
-├── next.config.* / tsconfig.json / eslint.config.* / vitest.config.* / playwright.config.*
-├── package.json                       # Single locked package manager (D1)
-│
-├── supabase/                          # [Owner: Dhakshatha]
-│   ├── config.toml
-│   ├── migrations/                    # Timestamped SQL schema, indexes & RLS
-│   ├── seed.sql                       # Non-sensitive local dev fixtures only
-│   └── tests/                         # pgTAP / RLS & policy verification tests
-│
-├── src/
-│   ├── app/
-│   │   ├── (public)/                  # [Owner: Elango] Home, About, Sofas, Materials,
-│   │   │                              #   Our Creations, Testimonials, Contact, Visualiser
-│   │   ├── admin/                     # [Owner: Elango UI] Protected dashboard views
-│   │   └── api/v1/                    # [Owner: Dhakshatha] Versioned API handlers
-│   ├── components/                    # [Owner: Elango] ui, layout, motion, home, catalogue,
-│   │                                  #   materials, creations, testimonials, visualiser,
-│   │                                  #   whatsapp, contact, admin
-│   ├── hooks/                         # [Owner: Elango] UI/motion/media hooks
-│   ├── mocks/                         # [Owner: Elango] Dev-only mock adapters matching contracts
-│   ├── lib/
-│   │   ├── api-client/                # [Co-ordinated] Typed frontend fetch client (Elango consumes)
-│   │   ├── visualiser/                # [Owner: Elango] Three.js/R3F scene helpers, disposers, fallback
-│   │   ├── server/                    # [Owner: Dhakshatha] Supabase server client, auth/RBAC,
-│   │   │                              #   repositories, validation, WhatsApp URL builder, logging
-│   │   └── config/                    # [Owner: Dhakshatha] Typed env & security config
-│   └── types/                         # [SHARED — BOTH approve changes] Contracts + generated DB types
-│       ├── api.ts
-│       ├── domain.ts
-│       ├── visualiser.ts
-│       ├── whatsapp.ts
-│       └── database.types.ts          # Generated from Supabase schema (never hand-edited)
-│
-└── tests/
-    ├── unit/                          # Vitest (frontend UI tests: Elango; backend/contract: Dhakshatha)
-    └── e2e/                           # Playwright shared suites
+├── .gitignore                         # Ignores all real .env files, node_modules, secrets
+├── README.md                          # Master hub, discrepancy notice & sign-off
+├── frontend/                          # [Owner: Elango — NOT YET CREATED / DO NOT MODIFY]
+├── backend/                           # [Owner: Dhakshatha — PREPARED, DATA_SOURCE=stub]
+│   ├── .env.example                   # Private backend env template (no real credentials)
+│   ├── package.json / tsconfig.json
+│   ├── scripts/validate-sql.mjs       # Offline static SQL hygiene validator
+│   ├── src/                           # config, types, utils, middleware, repositories, services, routes, server
+│   └── tests/backend.test.ts          # node:test unit & HTTP integration tests
+├── database/                          # [Owner: Dhakshatha — PREPARED, NOT APPLIED TO LIVE DB]
+│   ├── README.md / SCHEMA.md / STORAGE_POLICY_PLAN.md
+│   ├── migrations/                    # 0001..0004 (14 tables, indexes, RLS, 5 Storage buckets)
+│   ├── seeds/dev_seed.sql             # DEV-ONLY placeholders (never run in prod)
+│   └── tests/schema_and_rls_tests.sql # Transactional SQL/RLS verification script
+└── docs/                              # Architecture, responsibilities, contracts, roadmap, checklists
+    ├── ARCHITECTURE.md
+    ├── TEAM_RESPONSIBILITIES.md
+    ├── API_AND_DATABASE_CONTRACTS.md
+    ├── SUPABASE_CONNECTION_CHECKLIST.md
+    ├── PRODUCTION_MIGRATION_PLAN.md
+    ├── ROADMAP.md
+    ├── GIT_COLLABORATION.md
+    └── TESTING_AND_SECURITY.md
 ```
 
 ---

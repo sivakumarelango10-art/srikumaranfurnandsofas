@@ -60,8 +60,8 @@
 - **Tasks (Dhakshatha — `feature/backend-supabase-core`):**
   - `P3.1` Provision local Supabase CLI + isolated dev/staging projects (`D3`).
   - `P3.2` Author initial SQL migrations for all tables, constraints, triggers & indexes (`supabase/migrations/`).
-  - `P3.3` Implement `user_profiles`, `public.is_admin()`, RBAC & strict RLS policies on every table (plus conditional `D2`/`D14` tables if approved).
-  - `P3.4` Configure Storage buckets (`sofa-media`, `material-textures`, `customer-creations`, `models-3d`), CORS, cache headers & Storage RLS.
+  - `P3.3` Implement `profiles`, `public.is_admin()`, RBAC & strict RLS policies on all 14 tables (migrations `0001`–`0003` prepared offline; execution pending local/staging Supabase).
+  - `P3.4` Configure Storage buckets (`product-images`, `material-textures`, `customer-projects`, `sofa-3d-models`, `brand-assets`), CORS, cache headers & Storage RLS (`0004` prepared offline).
   - `P3.5` Create non-sensitive dev-only `supabase/seed.sql` (explicitly marked fixtures — never fake production claims).
   - `P3.6` Generate `src/types/database.types.ts` and implement server clients, validation helpers, error envelope & structured logger.
   - `P3.7` Write automated RLS/DB verification tests (anonymous cannot read drafts or mutate anything).
@@ -98,7 +98,7 @@
 ### Phase 8 — 3D Sofa Visualiser
 - **Status:** `NOT STARTED` | **Depends On:** Phase 2, Phase 3, Phase 6 (+ owner priority models `B6`)
 - **Parallel Tracks:**
-  - **Dhakshatha:** `P8.1` Coordinate Blender preparation/optimisation for initial priority GLB models (`D6`); `P8.2` Upload/validate assets & PBR maps in `models-3d` / `material-textures` buckets with CORS + immutable caching; `P8.3` Build `GET /api/v1/visualiser/models` & `/:slug` manifest APIs with slot mappings.
+  - **Dhakshatha:** `P8.1` Coordinate Blender preparation/optimisation for initial priority GLB models (`D6`); `P8.2` Upload/validate assets & PBR maps in `sofa-3d-models` / `material-textures` buckets with CORS + immutable caching; `P8.3` Wire `GET /api/v1/visualizer-models` live manifest API with `material_slots` metadata.
   - **Elango:** `P8.4` Dynamically import Three.js/R3F visualiser bundle (`ssr: false`); `P8.5` Implement orbit/bounded zoom camera, PBR material & colour switching by slot name, texture variation preview & reset; `P8.6` Implement GPU resource disposal, mobile DPR capping, loading progress bar & shareable query state (`D7`); `P8.7` Implement React Error Boundary + WebGL-unavailable/context-loss fallback to authentic 2D photos + approximate-colour notice.
 - **Completion Criteria:** Real-time 3D verified on desktop & mid-range mobile; zero 3D bytes loaded on homepage/catalogue; fallback tested cleanly.
 

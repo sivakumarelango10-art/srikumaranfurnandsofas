@@ -1,0 +1,346 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-ivory: #fbf7ee;
+  --color-linen: #f3ebdc;
+  --color-teal: #0d3b40;
+  --color-teal-deep: #072428;
+  --color-champagne: #e2bc74; /* text on teal only */
+  --color-gold: #8a5d1e; /* gold text on ivory */
+  --color-walnut: #4b2b0a;
+  --color-stone: #5b4a3e;
+  --color-error: #9f2a1d;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni), 'Didot', 'Bodoni MT', serif;
+  --font-sans: var(--font-jost), 'Century Gothic', sans-serif;
+}
+
+/* A phone on its side: wide, but with very little height. */
+@custom-variant short (@media (min-width: 40rem) and (max-height: 30rem));
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-teal);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    /* With the phone on its side, everything stays clear of the camera and the rounded corners. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-teal-deep);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Buttons: the hover colour is drawn across, like cloth pulled over a frame. */
+@layer components {
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.75rem;
+    text-align: center;
+    font-weight: 500;
+    background: linear-gradient(var(--button-over), var(--button-over)) no-repeat left / 0% 100% var(--button);
+    transition:
+      background-size 0.5s var(--ease-settle),
+      color 0.25s;
+
+    &:hover {
+      background-size: 100% 100%;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  .button-teal {
+    --button: var(--color-teal);
+    --button-over: var(--color-walnut);
+    color: var(--color-ivory);
+  }
+
+  .button-champagne {
+    --button: var(--color-champagne);
+    --button-over: var(--color-ivory);
+    color: var(--color-teal-deep);
+  }
+
+  .button-outline {
+    --button: transparent;
+    --button-over: var(--color-teal);
+    border: 1px solid currentColor;
+    color: inherit;
+
+    &:hover {
+      color: var(--color-ivory);
+    }
+  }
+
+  /* A slider drawn as a tape measure: one short mark every 10 cm, and the logo's diamond to hold. */
+  .tape {
+    --mark: color-mix(in srgb, currentColor 45%, transparent);
+    display: block;
+    width: 100%;
+    height: 3rem;
+    margin-top: 0.25rem;
+    cursor: grab;
+    appearance: none;
+    background:
+      linear-gradient(var(--color-gold), var(--color-gold)) no-repeat 0.75rem 50% / calc((100% - 1.5rem) * var(--fill, 0)) 2px,
+      linear-gradient(currentColor, currentColor) no-repeat 0.75rem 50% / calc(100% - 1.5rem) 1px,
+      repeating-linear-gradient(to right, var(--mark) 0 1px, transparent 1px var(--tick)) no-repeat 0.75rem calc(50% + 0.5rem) / calc(100% - 1.5rem) 0.5rem;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: 3rem;
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-top: 0.75rem;
+      border: 5px solid var(--color-ivory);
+      outline: 1px solid var(--color-gold);
+      background: var(--color-gold);
+      transform: rotate(45deg) scale(0.8);
+      transition: transform 0.25s var(--ease-settle);
+    }
+
+    &:hover::-webkit-slider-thumb,
+    &:active::-webkit-slider-thumb {
+      transform: rotate(45deg) scale(1);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 5px solid var(--color-ivory);
+      border-radius: 0;
+      outline: 1px solid var(--color-gold);
+      background: var(--color-gold);
+      transform: rotate(45deg) scale(0.8);
+    }
+  }
+
+  /* A panel that slides in from the side. */
+  .drawer {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    transition:
+      translate 0.45s var(--ease-settle),
+      display 0.45s allow-discrete,
+      overlay 0.45s allow-discrete;
+    translate: 100% 0;
+
+    &::backdrop {
+      background: color-mix(in srgb, var(--color-teal-deep) 60%, transparent);
+      opacity: 0;
+      transition:
+        opacity 0.45s,
+        display 0.45s allow-discrete,
+        overlay 0.45s allow-discrete;
+    }
+
+    &[open],
+    &[open]::backdrop {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      &[open] {
+        translate: 100% 0;
+      }
+
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* Shown while the next page is on its way. The wait keeps it from flashing up on a quick connection. */
+.on-its-way {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 3px;
+  background: var(--color-gold);
+  transform-origin: left;
+  animation: on-its-way 8s 0.2s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+
+@keyframes on-its-way {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
+@utility appear-late {
+  animation: appear 0.3s 0.6s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A sofa's picture travels from the list to its own page. */
+::view-transition-group(.travel) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The name inside a larger link. Its underline is drawn when the link is pointed at. */
+@utility link-title {
+  width: fit-content;
+  background: linear-gradient(var(--color-gold), var(--color-gold)) no-repeat left bottom / 0% 1px;
+  padding-bottom: 0.15em;
+  transition: background-size 0.5s var(--ease-settle);
+
+  .group:is(:hover, :focus-visible) & {
+    background-size: 100% 1px;
+  }
+}
+
+@utility nav-link {
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.5rem;
+  transition: text-decoration-color 0.2s;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  &[aria-current] {
+    text-decoration-color: #c08b3e;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+@utility section-space {
+  padding-block: clamp(5rem, 3rem + 7vw, 9.5rem);
+}
+
+/*
+ * Bodoni styles. Left to itself the font picks its finest strokes at these sizes and they vanish on
+ * ordinary screens, so each style fixes the optical size (opsz): lower numbers mean sturdier strokes.
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 1.6rem + 9vw, 9.5rem);
+  line-height: 0.92;
+  font-variation-settings: 'opsz' 60;
+}
+
+@utility type-page {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 1.6rem + 5.5vw, 6.5rem);
+  line-height: 0.98;
+  font-variation-settings: 'opsz' 40;
+}
+
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.08;
+  font-variation-settings: 'opsz' 22;
+}
+
+@utility type-option {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-variation-settings: 'opsz' 18;
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.6rem + 0.6vw, 2.125rem);
+  line-height: 1.15;
+  font-variation-settings: 'opsz' 11;
+}
+
+@utility type-logo {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  font-variation-settings: 'opsz' 11;
+}

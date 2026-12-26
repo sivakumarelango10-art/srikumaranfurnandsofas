@@ -124,11 +124,11 @@ Dhakshatha is accountable for the **complete backend, database, security posture
 | Feature Boundary | What **Dhakshatha (Backend)** Delivers | What **Elango (Frontend)** Delivers | Shared Contract |
 | :--- | :--- | :--- | :--- |
 | **Catalogue & Materials** | Published read APIs, filtering, pagination, availability flags, Storage media URLs, image dimensions/alt fields | Listing/detail pages, galleries, Material Studio, colour/texture swatches, empty/unavailable states | `src/types/domain.ts` + `GET /api/v1/categories`, `/models`, `/materials` |
-| **3D Sofa Visualiser** | GLB/PBR Storage hosting (CORS + immutable cache), Blender prep specs, `assets_3d` & slot-mapping manifest API | Dynamic Three.js/R3F canvas, orbit/zoom, PBR texture/colour swapping, reset, progress UI, mobile tuning, 2D photo fallback | `VisualiserModelManifest` (`src/types/visualiser.ts`) |
+| **3D Sofa Visualiser** | GLB/PBR Storage hosting (CORS + immutable cache), Blender prep specs, `visualizer_models` metadata & manifest API | Dynamic Three.js/R3F canvas, orbit/zoom, PBR texture/colour swapping, reset, progress UI, mobile tuning, 2D photo fallback | `VisualizerModelDto` (`backend/src/types/api.ts`) |
 | **WhatsApp Enquiries** | Payload schema, server validation/sanitisation, canonical URL builder, configurable WhatsApp number, optional enquiry logging (`D14`) | Enquiry modal/drawer, preview message view, validation feedback, manual-send handoff button | `WhatsAppEnquiryRequest` / `Result` (`src/types/whatsapp.ts`) |
 | **Our Creations & Testimonials** | Project/image/testimonial APIs, publish & verified-consent flags, Storage hosting | Responsive project gallery, zoom lightbox, filters, genuine testimonials section (auto-hidden when empty) | `CustomerProject`, `Testimonial` DTOs |
 | **Admin Dashboard** | Supabase Auth, RBAC, RLS, Storage upload validation/presign, CRUD APIs, revalidation triggers, audit logging | Protected `/admin` screens, forms, gallery reorder UX, upload progress, error/success feedback | `/api/v1/admin/*` + `src/types/api.ts` |
-| **Contact & Site Content** | Configurable public `site_content` API (no unverified/showroom defaults) | Homepage/About/Contact rendering strictly from verified published content | `SiteContentPublic` DTO |
+| **Contact & Site Settings** | Configurable public `site_settings` API (no unverified/showroom defaults) | Homepage/About/Contact rendering strictly from verified published content | `PublicSiteSettingDto` (`backend/src/types/api.ts`) |
 
 ---
 

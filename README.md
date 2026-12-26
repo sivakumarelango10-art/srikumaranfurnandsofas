@@ -1,71 +1,122 @@
 # Sri Kumaran Furn and Sofas
 
-> **Crafting Comfort Since 2018**
+> **Crafting Comfort Since 1999**
 
-**Restructured Project Plan & Single Source of Truth — Documentation Hub**
+**Business website: sofa catalogue, fabrics, 3D design tool and WhatsApp enquiries**
+
+![Gold velvet sofa beside a brass lamp, against a deep teal wall](./frontend/src/app/opengraph-image.jpg)
 
 | Field | Value |
 | :--- | :--- |
 | **Business** | Sri Kumaran Furn and Sofas |
-| **Tagline** | Crafting Comfort Since 2018 |
-| **Established** | 2018 |
+| **Tagline** | Crafting Comfort Since `1999` |
+| **Established** | `1999` |
 | **Business Type** | Sofa Manufacturing & Customisation Business (**not** a retail showroom) |
 | **Product Model** | Premium Digital Showcase, 3D Customisation Experience & WhatsApp Enquiry Platform |
+| **Root Structure** | `frontend/` (Elango) · `backend/` (Dhakshatha) · `database/` (Dhakshatha) · `docs/` (Shared) |
 | **Frontend Owner** | **Elango** — Complete Frontend Development & Visual Experience (`feature/elango-*`) |
 | **Backend Owner** | **Dhakshatha** — Complete Backend, Database, Infrastructure & Technical Operations (`feature/backend-*`) |
-| **Repository** | `https://github.com/Dhakshatha12/srikumaranfurnandsofas` |
-| **Repository Status** | Documentation-only stage — **no application code, dependencies, or Supabase setup exist yet** |
-| **Roadmap Status** | Phase 0: `IN PROGRESS` (pending joint sign-off) · Phases 1–12: `NOT STARTED` |
+| **Repository** | `https://github.com/sivakumarelango10-art/srikumaranfurnandsofas` |
+| **Backend & DB State** | **`READY FOR CONTROLLED SUPABASE CONNECTION`** — **NOT** production-ready; live Supabase is **NOT** connected |
+| **Frontend State** | All public pages built and audited; admin screens not started. See the [frontend audit report](./docs/audit-2026-12/README.md) |
+| **Deployment** | Nothing is deployed yet |
 
 ---
 
-> **Documentation Gate — Do Not Start Unapproved Implementation**
+> **Confirmed Business Detail — Established Year: 1999**
 >
-> This repository currently contains **only project documentation** (baseline commit `2a5dc90` plus this restructured documentation suite). Do **not** scaffold application code, install dependencies, or configure production Supabase resources until both **Elango** and **Dhakshatha** have reviewed the documentation suite, resolved the Phase 1 decisions in [Section 9](#9-outstanding-decisions--questions), and signed off in [Section 10](#10-document-approval--sign-off).
+> The business owner has confirmed **1999** as the official establishment year. Use **“Crafting Comfort Since 1999”** consistently in website copy, metadata, documentation, and brand assets.
+
+> **Live Supabase Gate:** The hosted Supabase project has **NOT** been connected, modified, or migrated. Do **not** run production SQL or deploy `DATA_SOURCE=supabase` until [docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md) and [docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md) gates pass.
 
 ---
 
-## Documentation Suite
+## Run It Locally
 
-This project is organised into seven focused, non-duplicative documents:
+You need Node.js 22.18 or newer.
 
-| Document | Purpose | Primary Audience |
+**Website on its own** (built-in content, no backend needed):
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+**Website with the backend** (example data, no Supabase needed). Start the backend in a second terminal:
+
+```powershell
+cd backend
+node src/server.ts
+```
+
+In `frontend/.env.local`, set these two values and restart the website:
+
+```text
+NEXT_PUBLIC_USE_SAMPLE_DATA=false
+BACKEND_URL=http://127.0.0.1:4000
+```
+
+Never set `BACKEND_URL` on Vercel, where the service binding provides it. Never put a secret in a `NEXT_PUBLIC_` value or commit `.env.local`.
+
+### Checks
+
+| Where | Command | What it checks |
 | :--- | :--- | :--- |
-| **[README.md](./README.md)** *(this file)* | Executive overview, business guardrails, website modules, audit summary, doc index, open decisions & sign-off | Both developers & business owners |
-| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, tech stack, rendering/caching strategy, 3D visualiser & media architecture, environments, CI/CD & performance design | Both developers |
-| **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** | Mandatory Elango (Frontend) vs Dhakshatha (Backend/Infra) ownership, directory ownership matrix, cross-team handoffs & escalation | Both developers |
-| **[docs/API_AND_DATABASE_CONTRACTS.md](./docs/API_AND_DATABASE_CONTRACTS.md)** | PostgreSQL ER diagram, table planning, Storage buckets, Auth/RBAC/RLS intent, API endpoints, TypeScript payloads & WhatsApp contract | Both developers |
-| **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with task IDs, dependencies, parallel frontend/backend tracks, deliverables & completion criteria | Both developers & owners |
-| **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), commits, PR rules, contract-change workflow & `.env.example` | Both developers |
-| **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | Complete 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy, 3D/a11y/mobile QA & pre-launch evidence gate | Both developers |
+| `frontend/` | `npm run typecheck` | Types |
+| `frontend/` | `npm run lint` | Code rules |
+| `frontend/` | `npm test` | Unit tests |
+| `frontend/` | `npm run test:e2e` | Every page in desktop Chrome, an emulated Android phone and an emulated iPhone. Run `npx playwright install chromium webkit` once first |
+| `backend/` | `npm run check` | SQL files and API tests, offline |
 
 ---
 
-## 1. Repository Audit & Restructuring Summary
+## Documentation & Foundation Index
 
-Inspection of the repository at commit `2a5dc90` confirmed:
-
-- **Existing files:** Single `README.md` only (915 lines). No `package.json`, `src/`, `supabase/`, `.env.example`, or CI workflows exist yet.
-- **Git state:** Single branch `main` tracking `origin/main`. No `develop` or feature branches exist yet.
-- **Implemented features:** **None** (0% implementation complete).
-
-### What Changed in This Restructuring (vs Baseline `2a5dc90`)
-
-| Area | Previous Draft (`2a5dc90`) | Restructured Plan (Current) |
+| Path | Purpose | Primary Audience |
 | :--- | :--- | :--- |
-| **Developer Ownership** | Dhakshatha = Frontend · Elango = Architecture/Backend | **Reversed (Mandatory):** **Elango = Complete Frontend & Visual Experience** · **Dhakshatha = Complete Backend, Database, Infrastructure & Technical Operations** |
-| **3D Visualiser Split** | Split canvas engine (backend dev) vs controls UI (frontend dev) | **Clean layer split:** Elango owns ALL 3D frontend/R3F/interactions/controls; Dhakshatha owns 3D asset prep pipeline, Storage, metadata & manifest APIs |
-| **Branch Naming** | `feature/dhakshatha-*` / `feature/elango-*` | **`feature/elango-*`** / **`feature/backend-*`** |
-| **Documentation Layout** | Single monolithic `README.md` | Modular 7-document suite (`README.md` + 6 focused `docs/*.md` guides) |
-| **Roadmap** | Phases 0–10 (11 phases) | **Phases 0–12** (13 phases) with explicit parallel frontend/backend tracks |
-| **Scope Additions Flagged** | Customer accounts excluded; testimonials nested inside "Our Creations"; no Contact module | Added **Contact Information** & standalone **Customer Testimonials** (genuine only); flagged **optional customer accounts** & **optional enquiry log** as explicit decisions (`D2`, `D14`) |
-| **Preserved Useful Rules** | Manufacturing business (not retail showroom), no "Our Manufacturing Process", non-e-commerce, authentic photography, Blender/Higgsfield rules, CWV targets, Framer Motion + reduced motion, WCAG 2.1 AA | **All preserved verbatim in intent** across the new suite |
+| **[README.md](./README.md)** *(this file)* | Executive overview, ownership split, discrepancy notice, modules, open decisions & sign-off | Both developers & business owners |
+| **[backend/README.md](./backend/README.md)** | Zero-dependency TypeScript backend foundation, `.env.example`, commands & offline test suite | Dhakshatha + Elango (API integration) |
+| **[database/README.md](./database/README.md)** | Migration order, isolated local testing, first-admin provisioning & recovery | Dhakshatha |
+| **[database/SCHEMA.md](./database/SCHEMA.md)** | Complete ER diagram & field-by-field design for all **14 PostgreSQL tables** | Both developers |
+| **[database/STORAGE_POLICY_PLAN.md](./database/STORAGE_POLICY_PLAN.md)** | All **5 Supabase Storage buckets**, paths, MIME/size rules, public-bucket caveat & delivery | Dhakshatha + Elango |
+| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | System architecture, stack choices, 3D visualiser & media architecture, environments & CI/CD | Both developers |
+| **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** | Mandatory Elango (Frontend) vs Dhakshatha (Backend/Infra) ownership & handoffs | Both developers |
+| **[docs/API_AND_DATABASE_CONTRACTS.md](./docs/API_AND_DATABASE_CONTRACTS.md)** | API contract summary aligned to `backend/src/types/` and `database/migrations/` | Both developers |
+| **[docs/SUPABASE_CONNECTION_CHECKLIST.md](./docs/SUPABASE_CONNECTION_CHECKLIST.md)** | Controlled step-by-step gates before connecting to a hosted Supabase project | Dhakshatha + Owners |
+| **[docs/PRODUCTION_MIGRATION_PLAN.md](./docs/PRODUCTION_MIGRATION_PLAN.md)** | Pre-flight backup, migration execution order, verification queries & rollback plan | Dhakshatha |
+| **[docs/FRONTEND_DESIGN.md](./docs/FRONTEND_DESIGN.md)** | How the website looks and behaves, and why | Elango |
+| **[docs/audit-2026-12/README.md](./docs/audit-2026-12/README.md)** | December 2026 frontend audit: findings, fixes, test results and what is still open | Both developers & owners |
+| **[docs/API_REQUIREMENTS.md](./docs/API_REQUIREMENTS.md)** | What the website still needs from the API | Dhakshatha |
+| **[docs/VERCEL_HANDOVER.md](./docs/VERCEL_HANDOVER.md)** | Proposed Vercel setup, waiting for review; not added or deployed | Dhakshatha |
+| **[docs/ROADMAP.md](./docs/ROADMAP.md)** | Staged Phase 0–12 plan with parallel tracks & completion criteria | Both developers & owners |
+| **[docs/GIT_COLLABORATION.md](./docs/GIT_COLLABORATION.md)** | Branching (`main`, `develop`, `feature/elango-*`, `feature/backend-*`), PRs & secret hygiene | Both developers |
+| **[docs/TESTING_AND_SECURITY.md](./docs/TESTING_AND_SECURITY.md)** | 13-point security checklist, RLS/DB testing, Vitest/Playwright strategy & release evidence gate | Both developers |
+
+---
+
+## 1. Current State (26 December 2026)
+
+| Part | Done | Still to do |
+| :--- | :--- | :--- |
+| **Website** (`frontend/`) | Home, sofas, sofa shapes, sofa details, 3D design tool, fabrics, our creations, about, contact and the WhatsApp enquiry | Admin screens; privacy and terms pages; photo zoom; filters on our creations |
+| **Backend** (`backend/`) | Public reading endpoints, enquiries and the first admin endpoints, running on example data | Remaining admin endpoints; the backend findings in the [audit report](./docs/audit-2026-12/README.md) |
+| **Database** (`database/`) | Schema, access rules and storage plan, checked offline | Connecting and testing a real Supabase project |
+| **Content** | Business name and founding year confirmed | Real sofa and project photos; the owners' confirmation of shapes, fabrics and contact details |
+| **Deployment** | Vercel setup proposed | Review, then a first preview deployment |
+
+Sofa pictures on the website are drawn from the same 3D model as the design tool. They are not photos of finished work, and the site says so.
+
+The first plan, from before any code existed, is in the Git history (`8b56f77`).
 
 ---
 
 ## 2. Project Overview
 
-**Sri Kumaran Furn and Sofas** (established **2018**) is a sofa manufacturing and customisation business offering:
+**Sri Kumaran Furn and Sofas** (established **1999**) is a sofa manufacturing and customisation business offering:
 
 - Sofa manufacturing.
 - Customised sofa manufacturing.
@@ -96,8 +147,8 @@ This website is **not** a conventional furniture e-commerce store. Its sole conv
 | Attribute | Confirmed Value |
 | :--- | :--- |
 | **Business Name** | Sri Kumaran Furn and Sofas |
-| **Tagline** | Crafting Comfort Since 2018 |
-| **Year Established** | 2018 |
+| **Tagline** | Crafting Comfort Since 1999 |
+| **Year Established** | 1999 |
 | **Business Type** | Manufacturing business (**not** a retail showroom) |
 | **Core Services** | Sofa manufacturing, customised sofa manufacturing, ready-made sofa collections |
 | **Photography Policy** | Authentic business photographs supplied by the owner |
@@ -128,37 +179,39 @@ See **[docs/TEAM_RESPONSIBILITIES.md](./docs/TEAM_RESPONSIBILITIES.md)** for the
 
 ---
 
-## 5. Complete Website Modules (15 Planned Modules)
+## 5. Website Modules
+
+The status is for the website. `BUILT` means it works on the website today, with built-in content or the backend's example data. No module has run against a live Supabase project yet.
 
 | # | Module | Description | Frontend | Backend | Status |
-| :---: | :--- | :--- | :---: | :---: | :---: |
-| 1 | **Premium Homepage** | Editorial brand presentation, featured collections, material/3D highlights, CTAs | Elango | Dhakshatha (featured/content APIs) | `NOT STARTED` |
-| 2 | **Company Introduction & About Us** | Verified story since 2018 (no showroom phrasing, no manufacturing process section) | Elango | Dhakshatha (site content API) | `NOT STARTED` |
-| 3 | **Sofa Categories** | Extensible, admin-managed categories with configurable availability | Elango | Dhakshatha (schema, API, RLS) | `NOT STARTED` |
-| 4 | **Sofa Catalogue** | Category/filter listings for ready-made and custom sofa models | Elango | Dhakshatha (query/filter API) | `NOT STARTED` |
-| 5 | **Individual Product Details** | Specifications (verified only), configurations, material compatibility, WhatsApp CTA | Elango | Dhakshatha (detail API) | `NOT STARTED` |
-| 6 | **Product Photography Galleries** | Ordered authentic multi-angle photography, responsive zoom & transitions | Elango | Dhakshatha (Storage, image metadata) | `NOT STARTED` |
-| 7 | **Fabric & Material Studio** | Velvet, chenille, bouclé, linen, leather, leatherette, suede & admin-defined fabrics | Elango | Dhakshatha (material APIs, textures) | `NOT STARTED` |
-| 8 | **Colour & Texture Selection** | Close-up macro texture inspection, colour swatches & approximate-colour disclaimer | Elango | Dhakshatha (variant metadata, availability) | `NOT STARTED` |
-| 9 | **Interactive 3D Sofa Visualiser** | Real GLB/glTF + PBR Three.js/R3F viewer (priority models first, expandable) | Elango | Dhakshatha (asset prep, Storage, metadata API) | `NOT STARTED` |
-| 10 | **Our Creations** | Real completed customer projects with filtering, multi-photo zoom & optional verified dates | Elango | Dhakshatha (project APIs, Storage) | `NOT STARTED` |
-| 11 | **Customer Testimonials** | Genuine, owner-verified & consented customer reviews only (hidden if empty) | Elango | Dhakshatha (testimonials API, publish gate) | `NOT STARTED` |
-| 12 | **WhatsApp Enquiry System** | Pre-filled, encoded click-to-chat enquiry reviewed and manually sent by customer | Elango | Dhakshatha (payload/URL contract, config, validation) | `NOT STARTED` |
-| 13 | **Contact Information** | Configurable owner-supplied details only (manufacturing business wording) | Elango | Dhakshatha (public config API) | `NOT STARTED` |
-| 14 | **Secure Admin Dashboard** | Protected management UI backed by server-side Auth, RBAC & PostgreSQL RLS | Elango | Dhakshatha (Auth, RBAC, RLS, CRUD APIs) | `NOT STARTED` |
-| 15 | **Content & Product Management** | Manage categories, models, specs, images, fabrics, colours, 3D models, projects, featured collections, testimonials & copy | Elango | Dhakshatha (Storage, validation, auditability) | `NOT STARTED` |
+| :---: | :--- | :--- | :---: | :---: | :--- |
+| 1 | **Premium Homepage** | Editorial brand presentation, featured collections, material/3D highlights, CTAs | Elango | Dhakshatha (featured/content APIs) | `BUILT` · needs live data |
+| 2 | **Company Introduction & About Us** | Verified story since 1999 (no showroom phrasing, no manufacturing process section) | Elango | Dhakshatha (site content API) | `BUILT` |
+| 3 | **Sofa Categories** | Extensible, admin-managed categories with configurable availability | Elango | Dhakshatha (schema, API, RLS) | `BUILT` · needs live data |
+| 4 | **Sofa Catalogue** | Category/filter listings for ready-made and custom sofa models | Elango | Dhakshatha (query/filter API) | `BUILT` · needs live data |
+| 5 | **Individual Product Details** | Specifications (verified only), configurations, material compatibility, WhatsApp CTA | Elango | Dhakshatha (detail API) | `BUILT` · needs live data |
+| 6 | **Product Photography Galleries** | Ordered authentic multi-angle photography, responsive zoom & transitions | Elango | Dhakshatha (Storage, image metadata) | `PARTLY BUILT` · photo zoom missing; needs real photos |
+| 7 | **Fabric & Material Studio** | Velvet, chenille, bouclé, linen, leather, leatherette, suede & admin-defined fabrics | Elango | Dhakshatha (material APIs, textures) | `BUILT` · fabrics to be confirmed |
+| 8 | **Colour & Texture Selection** | Close-up macro texture inspection, colour swatches & approximate-colour disclaimer | Elango | Dhakshatha (variant metadata, availability) | `BUILT` · fabrics to be confirmed |
+| 9 | **Interactive 3D Sofa Visualiser** | Three.js/R3F design tool: shape, size, arms, legs, fabric and colour. The sofa is built in code; GLB models are not used yet | Elango | Dhakshatha (asset prep, Storage, metadata API) | `BUILT` |
+| 10 | **Our Creations** | Real completed customer projects with filtering, multi-photo zoom & optional verified dates | Elango | Dhakshatha (project APIs, Storage) | `PARTLY BUILT` · filters and photo zoom missing; needs real projects |
+| 11 | **Customer Testimonials** | Genuine, owner-verified & consented customer reviews only (hidden if empty) | Elango | Dhakshatha (testimonials API, publish gate) | `BUILT` · hidden until there are reviews |
+| 12 | **WhatsApp Enquiry System** | Pre-filled, encoded click-to-chat enquiry reviewed and manually sent by customer | Elango | Dhakshatha (payload/URL contract, config, validation) | `BUILT` · number to be confirmed |
+| 13 | **Contact Information** | Configurable owner-supplied details only (manufacturing business wording) | Elango | Dhakshatha (public config API) | `BUILT` · details to be confirmed |
+| 14 | **Secure Admin Dashboard** | Protected management UI backed by server-side Auth, RBAC & PostgreSQL RLS | Elango | Dhakshatha (Auth, RBAC, RLS, CRUD APIs) | `NOT STARTED` (screens) |
+| 15 | **Content & Product Management** | Manage categories, models, specs, images, fabrics, colours, 3D models, projects, featured collections, testimonials & copy | Elango | Dhakshatha (Storage, validation, auditability) | `NOT STARTED` (screens) |
 
 ---
 
 ## 6. Technology Stack Summary
 
-| Layer | Planned Technology | Owner | Status |
+| Layer | Technology | Owner | Status |
 | :--- | :--- | :--- | :--- |
-| **Frontend & UI** | Next.js, React, TypeScript, Tailwind CSS | Elango | Proposed baseline (versions TBD in `D1`–`D4`) |
-| **Motion & 3D** | Framer Motion, Three.js, React Three Fiber, GLB/glTF 2.0 + PBR | Elango (UI/engine) · Dhakshatha (asset prep/storage) | Preferred direction |
-| **Offline Media Tooling** | Blender (3D asset prep) · Higgsfield (optional marketing visuals only) | Co-ordinated with owners | Optional tooling |
-| **Backend & Database** | Supabase, PostgreSQL, Supabase Auth, Supabase Storage, RLS, TypeScript APIs/server ops | Dhakshatha | Proposed baseline |
-| **Testing & Quality** | Vitest, Playwright, ESLint, `tsc --noEmit`, security & DB/RLS tests | Shared (per layer) | Proposed baseline |
+| **Frontend & UI** | Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, npm | Elango | In use |
+| **Motion & 3D** | Motion (formerly Framer Motion), Three.js, React Three Fiber | Elango (UI/engine) · Dhakshatha (asset prep/storage) | In use; GLB/glTF models planned |
+| **Offline Media Tooling** | Blender (sofa pictures, 3D asset prep) · Higgsfield (optional marketing visuals only) | Co-ordinated with owners | Blender in use; Higgsfield optional |
+| **Backend & Database** | TypeScript API on Node.js; Supabase (PostgreSQL, Auth, Storage, RLS) | Dhakshatha | API runs on example data; Supabase not connected |
+| **Testing & Quality** | Vitest, Playwright, ESLint, `tsc --noEmit`, security & DB/RLS tests | Shared (per layer) | In use; live database tests not started |
 
 Full architectural rationale, rendering strategy, and open technology choices live in **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)**.
 
@@ -179,26 +232,26 @@ Full architectural rationale, rendering strategy, and open technology choices li
 Detailed tasks, dependencies, parallel tracks, and completion criteria live in **[docs/ROADMAP.md](./docs/ROADMAP.md)**.
 
 | Phase | Milestone | Parallel Track | Status |
-| :---: | :--- | :--- | :---: |
+| :---: | :--- | :--- | :--- |
 | **0** | Existing project audit and documentation | Shared (Elango + Dhakshatha) | `IN PROGRESS` *(drafted; pending sign-off)* |
 | **1** | Architecture and shared contracts | Shared (lead: Dhakshatha) | `NOT STARTED` |
-| **2** | Design system and project foundation | Elango (design system) + Dhakshatha (repo/CI/env) | `NOT STARTED` |
-| **3** | Backend and Supabase foundation | Dhakshatha (Elango builds UI against mocks) | `NOT STARTED` |
-| **4** | Homepage and company pages | Elango + Dhakshatha (content API) | `NOT STARTED` |
-| **5** | Sofa catalogue and product details | Elango + Dhakshatha (catalogue APIs) | `NOT STARTED` |
-| **6** | Fabric and Material Studio | Elango + Dhakshatha (material APIs/Storage) | `NOT STARTED` |
-| **7** | Completed customer project gallery ("Our Creations") & Testimonials | Elango + Dhakshatha (project/testimonial APIs) | `NOT STARTED` |
-| **8** | 3D sofa visualiser | Elango (R3F frontend) + Dhakshatha (GLB/PBR Storage & manifest API) | `NOT STARTED` |
-| **9** | WhatsApp enquiry integration | Elango (UI) + Dhakshatha (contract/validation/config) | `NOT STARTED` |
+| **2** | Design system and project foundation | Elango (design system) + Dhakshatha (repo/CI/env) | `DONE` (design system) · no CI yet |
+| **3** | Backend and Supabase foundation | Dhakshatha (Elango builds UI against mocks) | `IN PROGRESS` · Supabase not connected |
+| **4** | Homepage and company pages | Elango + Dhakshatha (content API) | `BUILT` · needs live data |
+| **5** | Sofa catalogue and product details | Elango + Dhakshatha (catalogue APIs) | `BUILT` · needs live data |
+| **6** | Fabric and Material Studio | Elango + Dhakshatha (material APIs/Storage) | `BUILT` · needs live data |
+| **7** | Completed customer project gallery ("Our Creations") & Testimonials | Elango + Dhakshatha (project/testimonial APIs) | `PARTLY BUILT` · filters and photo zoom missing; needs real projects and reviews |
+| **8** | 3D sofa visualiser | Elango (R3F frontend) + Dhakshatha (GLB/PBR Storage & manifest API) | `BUILT` · GLB models not used yet |
+| **9** | WhatsApp enquiry integration | Elango (UI) + Dhakshatha (contract/validation/config) | `BUILT` · WhatsApp number to be confirmed |
 | **10** | Admin dashboard | Elango (UI) + Dhakshatha (Auth/RBAC/RLS/CRUD APIs) | `NOT STARTED` |
-| **11** | Security, testing and performance | Shared (lead: Dhakshatha for security/DB; Elango for frontend/CWV/a11y) | `NOT STARTED` |
+| **11** | Security, testing and performance | Shared (lead: Dhakshatha for security/DB; Elango for frontend/CWV/a11y) | `IN PROGRESS` · frontend audited; live database not tested |
 | **12** | Production deployment | Dhakshatha (infra/deploy) + Elango (live visual QA) | `NOT STARTED` |
 
 ---
 
 ## 9. Outstanding Decisions & Questions
 
-Resolve the **Phase 1 technical decisions** before starting implementation. Owner inputs are required before launch content is populated.
+The website already works with these choices, until both developers agree otherwise: npm, Next.js 16 and Tailwind CSS 4 (`D1`), a design saved in the page address (`D7`), English and `/visualiser` (`D9`), and its own interface components (`D12`). Everything else below is still open. Owner inputs are required before launch content is populated.
 
 ### Technical & Scope Decisions (Elango + Dhakshatha)
 
@@ -211,13 +264,13 @@ Resolve the **Phase 1 technical decisions** before starting implementation. Owne
 | **D5** | Admin Dashboard UI Scope | Confirm Elango designs & builds the full `/admin` frontend UI consuming backend APIs (recommended per ownership rule), or agree any interim internal tooling exception? | Both |
 | **D6** | 3D Asset & Compression Pipeline | Draco vs Meshopt geometry compression, KTX2 vs WebP PBR maps, polygon/MB budgets per model, and who executes Blender modelling/optimisation? | Both + Owners |
 | **D7** | 3D Config Sharing | Shareable visualiser state via URL query parameters only (stateless) or short saved-config rows in PostgreSQL? | Both |
-| **D8** | WhatsApp Number Source | Environment variable only, admin-managed `site_content` setting only, or DB setting with env fallback? | Both + Owners |
+| **D8** | WhatsApp Number Source | Environment variable only, admin-managed `site_settings` entry (`contact.whatsapp_number`), or DB setting with env fallback? | Both + Owners |
 | **D9** | Language & Locale | English only at launch, or schema readiness for multi-language (e.g., Tamil + English)? Canonical URL spelling (`/visualiser` vs `/visualizer`)? | Both + Owners |
 | **D10** | Caching & Draft Preview | Next.js ISR/revalidation tags (`revalidateTag`) vs SSR dynamic reads; how admins preview unpublished drafts? | Both |
 | **D11** | Monitoring, Logging & Rate Limiting | Error tracking (e.g., Sentry), structured server logging, and rate-limiting provider (e.g., Upstash/edge middleware) for public APIs/auth? | Dhakshatha |
 | **D12** | UI Primitives & Icons | Custom bespoke primitives vs headless Radix/React Aria + icon set? | Elango |
 | **D13** | Test Coverage & Browsers | Unit coverage expectations, Playwright browser/device matrix, Lighthouse CI gates? | Both |
-| **D14** | Enquiry Logging & Privacy | Should submitted WhatsApp enquiry intents be logged in PostgreSQL (`whatsapp_enquiries`) for business analytics/follow-up, or stay purely client-side click-to-chat? *(If logged, requires Privacy Policy disclosure & rate limiting.)* | Both + Owners |
+| **D14** | Enquiry Logging & Privacy | Backend `enquiries` table is prepared for controlled server-side submissions; confirm whether live WhatsApp click-to-chat intents should persist in `enquiries` (requires Privacy Policy disclosure & rate limiting) or stay stateless URL generation only. | Both + Owners |
 
 ### Business & Owner Inputs Required (`B1`–`B9`)
 
@@ -231,7 +284,7 @@ Resolve the **Phase 1 technical decisions** before starting implementation. Owne
 | **B6** | Priority sofa models for initial 3D visualiser launch + reference dimensions/photos (or existing CAD/Blender files). |
 | **B7** | Production domain, Privacy Policy, and Terms (colour variance notice, non-binding enquiry notice, enquiry logging notice if `D14` is enabled). |
 | **B8** | Authorised administrator email list and MFA onboarding plan. |
-| **B9** | Final approval of About narrative (since 2018), Higgsfield visual usage approval (if any), and confirmation that "Our Manufacturing Process" stays excluded. |
+| **B9** | Final approval of About narrative (since 1999), Higgsfield visual usage approval (if any), and confirmation that "Our Manufacturing Process" stays excluded. |
 
 ---
 
@@ -246,4 +299,4 @@ Implementation begins **only after** both developers review the complete documen
 
 ---
 
-*Sri Kumaran Furn and Sofas — Crafting Comfort Since 2018*
+*Sri Kumaran Furn and Sofas — Crafting Comfort Since 1999*

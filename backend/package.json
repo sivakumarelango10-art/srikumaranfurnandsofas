@@ -1,0 +1,25 @@
+{
+  "name": "sri-kumaran-furn-sofas-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript backend foundation for Sri Kumaran Furn and Sofas (Supabase packages installed; DATA_SOURCE=stub until connected).",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "test": "node --test tests/backend.test.ts",
+    "validate:sql": "node scripts/validate-sql.mjs",
+    "check": "node scripts/validate-sql.mjs && node --test tests/backend.test.ts"
+  },
+  "dependencies": {
+    "@supabase/server": "^1.10.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0"
+  },
+  "devDependencies": {
+    "prisma": "^8.0.1"
+  }
+}
